@@ -1,0 +1,7 @@
+/assets/plin-logo.jpg
+/assets/styles-BIAlWM9W.css
+/assets/index-DdWw_b8M.js
+/assets/index-D9gOnemP.js
+/assets/trash-2-DR0yEUS0.js
+/assets/label-oxemRilN.js
+/assets/SummariesSection-Dsflyes1.js

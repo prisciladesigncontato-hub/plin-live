@@ -1,0 +1,140 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLIN - Controle de Live</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero card">
+    <img class="logo" src="./assets/plin-logo.jpg" alt="Logo PLIN" />
+    <h1>PLIN</h1>
+    <p class="brand-subtitle">Moda feminina | Gestão de coleção em live</p>
+    <nav class="tabs">
+      <button class="tab active" data-tab="live">Live atual</button>
+      <button class="tab" data-tab="banidas">Banidas</button>
+      <button class="tab" data-tab="anteriores">Lives anteriores</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="tab-live" class="tab-panel active">
+      <h2>Live atual</h2>
+
+      <div class="card">
+        <h3>Nova Live</h3>
+        <div class="grid-2">
+          <label>
+            Data da coleção/live
+            <input id="newLiveDate" type="date" />
+          </label>
+          <label>
+            Nome da coleção
+            <input id="newLiveName" type="text" placeholder="Lançamento coleção outono" />
+          </label>
+        </div>
+        <div class="row" style="margin-top: 12px;">
+          <p class="tiny">Preencha os dados da coleção e continue o cadastro das peças abaixo.</p>
+        </div>
+      </div>
+
+      <section class="card">
+        <h3>Cadastrar peça</h3>
+        <div class="grid-2">
+          <label>
+            Nome da peça
+            <input id="productName" type="text" placeholder="Vestido, cropped, jeans..." />
+          </label>
+          <label>
+            Preco
+            <input id="productPrice" type="text" placeholder="10,50" />
+          </label>
+          <label>
+            Quantidade total da peça
+            <input id="productQty" type="number" min="1" placeholder="10" />
+          </label>
+          <div>
+            <p class="muted">Variações (cor/tamanho)</p>
+            <div class="row">
+              <input id="colorInput" type="text" placeholder="cor (ex: rosa)" />
+              <select id="sizeInput" style="max-width:140px">
+                <option value="">tam.</option>
+                <option value="PP">PP</option>
+                <option value="P">P</option>
+                <option value="M">M</option>
+                <option value="G">G</option>
+                <option value="GG">GG</option>
+                <option value="XG">XG</option>
+                <option value="U">Único</option>
+              </select>
+              <input id="colorQtyInput" type="number" min="1" placeholder="qtd da variação" style="max-width:140px" />
+              <button id="btnAddColor" class="btn btn-ghost">Adicionar variação</button>
+            </div>
+            <p id="colorsPreview" class="tiny"></p>
+          </div>
+        </div>
+        <button id="btnCreateProduct" class="btn">Cadastrar peça</button>
+      </section>
+
+      <section class="card section-accent">
+        <h3>Lista de peças cadastradas</h3>
+        <p class="tiny">Se precisar corrigir, edite ou exclua e cadastre novamente.</p>
+        <div id="manageProductsList" class="stack"></div>
+      </section>
+
+      <section class="section-accent-soft">
+        <h2>Peças da coleção</h2>
+        <div id="productsList" class="stack"></div>
+      </section>
+
+      <section class="section-accent">
+        <h2>Planilhas e resumos</h2>
+        <div class="summary-grid">
+          <article class="card"><p class="muted">FATURAMENTO TOTAL</p><p id="totalRevenue" class="big">R$ 0,00</p></article>
+          <article class="card"><p class="muted">PEÇAS VENDIDAS</p><p id="totalSold" class="big">0</p></article>
+          <article class="card"><p class="muted">EXPORTAR PDF</p><button id="btnPdf" class="btn">Salvar planilha em PDF</button></article>
+        </div>
+
+        <article class="card">
+          <h3>Planilha geral</h3>
+          <div id="sheetList" class="stack"></div>
+        </article>
+
+        <article class="card">
+          <h3>Planilha por cliente</h3>
+          <div id="clientSummary" class="stack"></div>
+        </article>
+
+        <div class="row" style="margin-top: 12px;">
+          <button id="btnCloseLive" class="btn btn-ghost">Encerrar / Salvar</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="tab-banidas" class="tab-panel">
+      <h2>Banidas</h2>
+      <div class="card stack">
+        <div class="row">
+          <input id="bannedInput" type="text" placeholder="@ana" />
+          <input id="bannedNoteInput" type="text" placeholder="Observação: não pagou, não consegui contato..." />
+          <button id="btnAddBanned" class="btn">Adicionar na lista</button>
+        </div>
+        <div id="bannedList" class="stack"></div>
+      </div>
+    </section>
+
+    <section id="tab-anteriores" class="tab-panel">
+      <h2>Lives anteriores</h2>
+      <div id="previousLives" class="card stack"></div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
+
+
